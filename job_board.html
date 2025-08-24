@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatJobs - Find Your Dream Job in India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #1e40af;
+            --secondary: #ea580c;
+            --accent: #16a34a;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+            --text: #374151;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), #2563eb);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffedd5;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #c2410c;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 64, 175, 0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            min-width: 180px;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .search-box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-box input, .search-box select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 12px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            grid-column: span 4;
+        }
+        
+        /* Featured Jobs */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .job-card-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .company {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--primary);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .job-details {
+            padding: 20px;
+        }
+        
+        .job-details div {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .job-details i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .job-card-footer {
+            padding: 15px 20px;
+            background: #f9fafb;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Top Companies */
+        .companies {
+            background: var(--light);
+            padding: 50px 0;
+        }
+        
+        .company-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .company-logo-large {
+            background: white;
+            width: 150px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Indian Cities */
+        .cities {
+            padding: 50px 0;
+        }
+        
+        .city-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .city-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .city-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .city-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .city-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Job Categories */
+        .categories {
+            background: var(--light);
+            padding: 50px 0;
+        }
+        
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Dashboard Tabs */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+        
+        .tab-btn {
+            padding: 15px 25px;
+            background: #eee;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 50px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .dashboard-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .dashboard-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .auth-buttons {
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box button {
+                grid-column: 1;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+        
+        /* Authentication Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .auth-container {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: #f3f4f6;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .auth-form {
+            padding: 30px;
+        }
+        
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .auth-form-group {
+            margin-bottom: 20px;
+        }
+        
+        .auth-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .auth-form-group input,
+        .auth-form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .auth-form-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .auth-form-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .auth-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #eee;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .form-error {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    BharatJobs
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Top Companies</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showAuthModal('login')">Login</button>
+                    <button class="btn btn-primary" onclick="showAuthModal('register')">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find Your Dream Job in India</h1>
+            <p>Discover thousands of job opportunities from top companies across India. Start your career journey today!</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>10,000+</h3>
+                    <p>Jobs Listed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Companies</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1,00,000+</h3>
+                    <p>Candidates Hired</p>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Job title, keywords">
+                <select>
+                    <option value="">All Locations</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="bangalore">Bangalore</option>
+                    <option value="hyderabad">Hyderabad</option>
+                    <option value="chennai">Chennai</option>
+                    <option value="kolkata">Kolkata</option>
+                </select>
+                <select>
+                    <option value="">All Categories</option>
+                    <option value="it">IT & Software</option>
+                    <option value="finance">Finance</option>
+                    <option value="sales">Sales & Marketing</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                </select>
+                <button>Search Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs -->
+    <section class="container">
+        <h2 class="section-title">Featured Jobs in India</h2>
+        <div class="jobs-grid">
+            <!-- Job Card 1 -->
+            <div class="job-card">
+                <div class="job-card-header">
+                    <h3 class="job-title">Software Engineer</h3>
+                    <div class="company">
+                        <div class="company-logo">TCS</div>
+                        <div>
+                            <h4>Tata Consultancy Services</h4>
+                            <p>Bangalore, India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div><i class="fas fa-rupee-sign"></i> ₹8,00,000 - ₹15,00,000</div>
+                    <div><i class="fas fa-briefcase"></i> Full-time</div>
+                    <div><i class="fas fa-graduation-cap"></i> Bachelor's Degree</div>
+                    <div><i class="fas fa-clock"></i> 2 days ago</div>
+                </div>
+                <div class="job-card-footer">
+                    <button class="btn btn-primary" onclick="showAuthModal('login')">Apply Now</button>
+                    <button class="btn btn-outline">Save</button>
+                </div>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="job-card">
+                <div class="job-card-header">
+                    <h3 class="job-title">Product Manager</h3>
+                    <div class="company">
+                        <div class="company-logo">INFY</div>
+                        <div>
+                            <h4>Infosys</h4>
+                            <p>Pune, India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div><i class="fas fa-rupee-sign"></i> ₹12,00,000 - ₹20,00,000</div>
+                    <div><i class="fas fa-briefcase"></i> Full-time</div>
+                    <div><i class="fas fa-graduation-cap"></i> Master's Degree</div>
+                    <div><i class="fas fa-clock"></i> 5 days ago</div>
+                </div>
+                <div class="job-card-footer">
+                    <button class="btn btn-primary" onclick="showAuthModal('login')">Apply Now</button>
+                    <button class="btn btn-outline">Save</button>
+                </div>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="job-card">
+                <div class="job-card-header">
+                    <h3 class="job-title">Data Scientist</h3>
+                    <div class="company">
+                        <div class="company-logo">WIPRO</div>
+                        <div>
+                            <h4>Wipro Technologies</h4>
+                            <p>Hyderabad, India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div><i class="fas fa-rupee-sign"></i> ₹10,00,000 - ₹18,00,000</div>
+                    <div><i class="fas fa-briefcase"></i> Full-time</div>
+                    <div><i class="fas fa-graduation-cap"></i> Bachelor's Degree</div>
+                    <div><i class="fas fa-clock"></i> 1 week ago</div>
+                </div>
+                <div class="job-card-footer">
+                    <button class="btn btn-primary" onclick="showAuthModal('login')">Apply Now</button>
+                    <button class="btn btn-outline">Save</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="btn btn-primary">View All Jobs</button>
+        </div>
+    </section>
+
+    <!-- Top Companies -->
+    <section class="companies">
+        <div class="container">
+            <h2 class="section-title">Top Companies Hiring</h2>
+            <div class="company-logos">
+                <div class="company-logo-large">TATA</div>
+                <div class="company-logo-large">INFOSYS</div>
+                <div class="company-logo-large">WIPRO</div>
+                <div class="company-logo-large">RELIANCE</div>
+                <div class="company-logo-large">HCL</div>
+                <div class="company-logo-large">TECH M</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Register</div>
+                <div class="auth-close" onclick="hideAuthModal()">×</div>
+            </div>
+            
+            <div class="auth-form" id="loginForm">
+                <h2>Login to Your Account</h2>
+                <div class="form-success" id="loginSuccess">
+                    <i class="fas fa-check-circle"></i> Registration successful! Please login.
+                </div>
+                <div class="auth-form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Your email address">
+                    <div class="form-error" id="loginEmailError">Please enter a valid email address</div>
+                </div>
+                <div class="auth-form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Your password">
+                    <div class="form-error" id="loginPasswordError">Please enter your password</div>
+                </div>
+                <button class="auth-form-btn" onclick="handleLogin()">Login</button>
+                <div class="auth-form-footer">
+                    <p>Don't have an account? <a href="#" onclick="switchAuthTab('register')">Register now</a></p>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="registerForm" style="display: none;">
+                <h2>Create an Account</h2>
+                <div class="auth-form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Your full name">
+                    <div class="form-error" id="registerNameError">Please enter your full name</div>
+                </div>
+                <div class="auth-form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="Your email address">
+                    <div class="form-error" id="registerEmailError">Please enter a valid email address</div>
+                </div>
+                <div class="auth-form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password">
+                    <div class="form-error" id="registerPasswordError">Password must be at least 6 characters</div>
+                </div>
+                <div class="auth-form-group">
+                    <label for="userType">I am a</label>
+                    <select id="userType">
+                        <option value="candidate">Job Seeker</option>
+                        <option value="employer">Employer</option>
+                    </select>
+                </div>
+                <button class="auth-form-btn" onclick="handleRegister()">Create Account</button>
+                <div class="auth-form-footer">
+                    <p>Already have an account? <a href="#" onclick="switchAuthTab('login')">Login now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication functions
+        function showAuthModal(tab) {
+            document.getElementById('authModal').style.display = 'flex';
+            switchAuthTab(tab);
+            
+            // If switching to login after registration, show success message
+            if (tab === 'login' && localStorage.getItem('registrationSuccess') === 'true') {
+                document.getElementById('loginSuccess').style.display = 'block';
+                localStorage.removeItem('registrationSuccess');
+            }
+        }
+        
+        function hideAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+            // Clear any error messages
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+        }
+        
+        function switchAuthTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('loginTab').classList.add('active');
+                document.getElementById('registerTab').classList.remove('active');
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('registerForm').style.display = 'block';
+                document.getElementById('loginTab').classList.remove('active');
+                document.getElementById('registerTab').classList.add('active');
+            }
+            
+            // Clear any error messages
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+        }
+        
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            let isValid = true;
+            
+            // Validate email
+            if (!email || !validateEmail(email)) {
+                document.getElementById('loginEmailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('loginEmailError').style.display = 'none';
+            }
+            
+            // Validate password
+            if (!password) {
+                document.getElementById('loginPasswordError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('loginPasswordError').style.display = 'none';
+            }
+            
+            if (isValid) {
+                // In a real application, you would send this data to your server
+                alert('Login successful! (This is a demo)');
+                hideAuthModal();
+                
+                // Update UI for logged in user
+                document.querySelector('.auth-buttons').innerHTML = `
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                    <button class="btn btn-primary">Dashboard</button>
+                `;
+            }
+        }
+        
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            let isValid = true;
+            
+            // Validate name
+            if (!name) {
+                document.getElementById('registerNameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('registerNameError').style.display = 'none';
+            }
+            
+            // Validate email
+            if (!email || !validateEmail(email)) {
+                document.getElementById('registerEmailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('registerEmailError').style.display = 'none';
+            }
+            
+            // Validate password
+            if (!password || password.length < 6) {
+                document.getElementById('registerPasswordError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('registerPasswordError').style.display = 'none';
+            }
+            
+            if (isValid) {
+                // In a real application, you would send this data to your server
+                alert('Registration successful! (This is a demo)');
+                
+                // Set flag to show success message on login tab
+                localStorage.setItem('registrationSuccess', 'true');
+                
+                // Switch to login tab
+                switchAuthTab('login');
+            }
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function logout() {
+            // Reset UI to logged out state
+            document.querySelector('.auth-buttons').innerHTML = `
+                <button class="btn btn-outline" onclick="showAuthModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="showAuthModal('register')">Register</button>
+            `;
+            alert('You have been logged out.');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('authModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAuthModal();
+            }
+        });
+        
+        // Save job functionality
+        document.querySelectorAll('.btn-outline').forEach(btn => {
+            if (btn.textContent === 'Save') {
+                btn.addEventListener('click', function() {
+                    this.textContent = this.textContent === 'Save' ? 'Saved' : 'Save';
+                    this.classList.toggle('btn-primary');
+                    alert('Job saved to your profile!');
+                });
+            }
+        });
+        
+        // Form submission handlers
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
